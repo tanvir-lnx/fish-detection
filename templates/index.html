@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepSea | AI Fish Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.7.1/gsap.min.js"></script>
+</head>
+
+<body>
+
+    <!-- 3D Background -->
+    <div id="canvas-container"></div>
+
+    <!-- UI Overlay -->
+    <div id="ui-overlay">
+        <header>
+            <div class="logo">DEEPSEA.AI</div>
+        </header>
+
+        <main class="glass-panel">
+            <h1>Fish Intelligence System</h1>
+            <p class="subtitle">Upload a fish image to detect species & maturity.</p>
+
+            <div class="upload-zone" id="upload-zone">
+                <div class="upload-content">
+                    <img src="https://img.icons8.com/nolan/96/upload.png" alt="upload" class="upload-icon">
+                    <p>Drag & Drop or Click to Upload</p>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+                <div id="preview-container" class="hidden">
+                    <img id="image-preview" src="" alt="Preview">
+                </div>
+            </div>
+
+            <button id="analyze-btn" disabled>ANALYZE SPECIMEN</button>
+
+            <div id="result-container" class="hidden">
+                <div class="loader hidden" id="loader">
+                    <div class="spinner"></div>
+                    <p>Scanning Biological Data...</p>
+                </div>
+
+                <div id="result-content" class="hidden">
+                    <div class="result-item">
+                        <span class="label">SPECIES DETECTED</span>
+                        <h2 id="species-name">---</h2>
+                        <div class="confidence-bar">
+                            <div class="fill" id="species-conf-bar"></div>
+                        </div>
+                        <span class="conf-text" id="species-conf">0% Match</span>
+                    </div>
+
+                    <div class="result-item" id="maturity-section">
+                        <span class="label">MATURITY STATUS</span>
+                        <h2 id="maturity-status">---</h2>
+                        <div class="confidence-bar">
+                            <div class="fill" id="maturity-conf-bar"></div>
+                        </div>
+                        <span class="conf-text" id="maturity-conf">0% Match</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Supported Species Info -->
+        <div class="info-panel glass-panel">
+            <h3>Supported Species</h3>
+            <div class="species-grid">
+                <span>Aier</span>
+                <span>Bata</span>
+                <span>Bhetki</span>
+                <span>Common_carp</span>
+                <span>Datina</span>
+                <span>LadyFish_Kilakkan</span>
+                <span>Pangas</span>
+                <span>Rui</span>
+                <span>Shing</span>
+                <span>Tilapia <small>(+Maturity)</small></span>
+            </div>
+            <p class="note">* Maturity detection is currently exclusive to <strong>Tilapia</strong>.</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/aquarium.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
